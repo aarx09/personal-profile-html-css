@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aaryan Aditya Das, a computer science student at KIIT University building web apps and experimenting with robotics.">
+  <title>Aaryan Das | Personal profile</title>
+  <link rel="icon" href="assets/spark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container header-row">
+      <a class="brand" href="#top">
+        <img src="assets/spark.svg" width="36" height="36" alt="">
+        Aaryan Das
+      </a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button github" href="https://github.com/aarx09">
+        <img src="assets/github.svg" width="21" height="21" alt="">
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section id="about" aria-labelledby="intro">
+      <div>
+        <h1 id="intro">Hi, I’m <span>Aaryan</span>.</h1>
+        <p class="bio">
+          I’m a computer science student at <strong>KIIT University</strong>.
+          I build web apps, experiment with robotics, and explore how things work behind the scenes.
+        </p>
+        <div class="actions">
+          <a class="button" href="#contact">
+            <img src="assets/mail.svg" width="21" height="21" alt="">
+            Get in touch
+          </a>
+          <span class="location">
+            <img src="assets/pin.svg" width="19" height="19" alt="">
+            Cuttack, India
+          </span>
+        </div>
+      </div>
+      <img class="portrait" src="assets/developer.png" width="1448" height="1086"
+           alt="Illustration of a student in orange headphones coding at a laptop beside a mug and a small plant.">
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">My projects</h2>
+      <div class="project-grid">
+        <article class="project notice">
+          <div class="project-top">
+            <span class="drawing" aria-hidden="true"></span>
+            <span class="tag">Hackathon</span>
+          </div>
+          <h3>Notice Sync</h3>
+          <p>A campus notice board that turns circulars into reminders so students can keep track of deadlines.</p>
+        </article>
+        <article class="project rover">
+          <div class="project-top">
+            <span class="drawing" aria-hidden="true"></span>
+            <span class="tag">Prototype</span>
+          </div>
+          <h3>Rescue Rover</h3>
+          <p>I’m testing how an Arduino rover can use sensors to look for signs of movement after a disaster.</p>
+        </article>
+        <article class="project logistics">
+          <div class="project-top">
+            <span class="drawing" aria-hidden="true"></span>
+            <span class="tag">Concept</span>
+          </div>
+          <h3>Logistics Tracker</h3>
+          <p>My idea for an app that helps small teams assign deliveries and track each parcel from pickup to drop-off.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Have an idea for a project? Try drafting a message here. This demo checks the fields without sending anything.</p>
+        <img class="plane" src="assets/plane.svg" width="220" height="94" alt="">
+      </div>
+
+      <!-- Omitting name attributes keeps personal details out of the URL. -->
+      <form action="#checked" method="get">
+        <div class="pair">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" autocomplete="name" placeholder="Your name"
+                   required minlength="2" maxlength="60" pattern=".*\S.*">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email"
+                   placeholder="you@example.com" required maxlength="254">
+          </div>
+        </div>
+        <div>
+          <label for="link">Project link <span>(optional)</span></label>
+          <input type="url" id="link" placeholder="https://github.com/..." maxlength="500">
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Tell me about your idea in at least 10 characters."
+                    required minlength="10" maxlength="1000"></textarea>
+        </div>
+        <button class="button" type="submit">Check message</button>
+        <p id="checked" tabindex="-1">Validation passed. No message was sent. <a href="#contact">Dismiss</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 Aaryan Aditya Das</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

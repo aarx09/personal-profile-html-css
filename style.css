@@ -1,0 +1,409 @@
+/* Local fonts keep this page usable offline. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/dm-sans-regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/dm-sans-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fffdf8;
+  --ink: #191917;
+  --body: #484844;
+  --accent: #ff591e;
+  --line: #deddd6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 "DM Sans", Arial, sans-serif;
+}
+
+.container {
+  width: min(86%, 70rem);
+  margin-inline: auto;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+
+p {
+  color: var(--body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible, button:focus-visible, input:focus, textarea:focus {
+  outline: 3px solid #2164b8;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -6rem;
+  padding: 0.6rem;
+  background: white;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.button, .brand, .location, nav, .actions, .project-top, .footer-row {
+  display: flex;
+  align-items: center;
+}
+
+.button {
+  width: fit-content;
+  justify-content: center;
+  gap: 0.65rem;
+  background: var(--ink);
+  color: white;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.8rem;
+  padding: 0.85rem 1.35rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #393935;
+}
+
+/* Header and navigation */
+header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-row {
+  min-height: 5.75rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.brand {
+  gap: 0.65rem;
+  width: fit-content;
+  font-size: 1.55rem;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+
+nav {
+  gap: clamp(1.4rem, 3.5vw, 3rem);
+  font-weight: 700;
+}
+
+nav a, footer a {
+  padding-block: 0.45rem;
+  text-underline-offset: 0.45rem;
+}
+
+nav a:hover, footer a:hover,
+body:has(#projects:target) nav a[href="#projects"],
+body:has(#contact:target, #checked:target) nav a[href="#contact"],
+body:not(:has(#projects:target, #contact:target, #checked:target)) nav a[href="#about"] {
+  text-decoration: underline 3px var(--accent);
+}
+
+.github {
+  justify-self: end;
+  padding: 0.52rem 1.05rem;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 2rem;
+}
+
+.github:hover {
+  background: #ffebd9;
+}
+
+/* Introduction */
+#about {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 2%;
+  align-items: center;
+  padding-block: clamp(3rem, 5.2vw, 5rem);
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5.9vw, 4.9rem);
+  letter-spacing: -0.07em;
+}
+
+h1 span {
+  position: relative;
+  display: inline-block;
+}
+
+h1 span::after {
+  content: "";
+  position: absolute;
+  top: 96%;
+  left: 0;
+  width: 104%;
+  height: 0.25em;
+  background: url("assets/underline.svg") no-repeat center / 100% 100%;
+}
+
+.bio {
+  max-width: 31rem;
+  margin-block: 2rem;
+  font-size: clamp(1.125rem, 1.55vw, 1.3rem);
+}
+
+strong {
+  color: var(--ink);
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06);
+}
+
+.actions {
+  flex-wrap: wrap;
+  gap: 1rem 1.65rem;
+}
+
+.location {
+  gap: 0.4rem;
+  color: var(--body);
+}
+
+/* Projects */
+#projects, #contact {
+  border-top: 1px solid var(--line);
+  padding-block: 3.5rem 4.25rem;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.1vw, 2.55rem);
+  margin-bottom: 1.8rem;
+}
+
+#projects-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.8em;
+  margin-left: 0.15em;
+  vertical-align: 0.38em;
+  background: url("assets/ticks.svg") center / contain no-repeat;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.project {
+  padding: 1.6rem;
+  border: 1px solid rgb(24 23 19 / 14%);
+  border-radius: 1.2rem;
+}
+
+.notice { background: #ffedda; }
+.rover { background: #eeebff; }
+.logistics { background: #dff5ed; }
+
+.project-top, .footer-row {
+  justify-content: space-between;
+}
+
+.project-top {
+  align-items: flex-start;
+}
+
+/* Three illustrations share one image. Each card shows one part. */
+.drawing {
+  width: 6rem;
+  height: 5.25rem;
+  background: url("assets/projects.png") 0 50% / 310% auto no-repeat;
+  mix-blend-mode: multiply;
+  filter: contrast(1.06);
+  margin-left: -0.5rem;
+}
+
+.rover .drawing { background-position-x: 47.3%; }
+.logistics .drawing { background-position-x: 97%; }
+
+.tag {
+  padding: 0.28rem 0.75rem;
+  border-radius: 2rem;
+  background: rgb(255 255 255 / 66%);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+h3 {
+  margin: 1rem 0 0.55rem;
+  font-size: 1.55rem;
+  letter-spacing: -0.04em;
+}
+
+/* Contact form */
+#contact {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 8%;
+}
+
+#contact h2 {
+  margin-bottom: 1rem;
+}
+
+#contact p {
+  max-width: 22rem;
+  font-size: 1.1rem;
+}
+
+.plane {
+  margin-top: 1.5rem;
+}
+
+form, .pair {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+label span {
+  font-weight: 400;
+  color: var(--body);
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  background: white;
+  border: 1px solid #a5a59f;
+  border-radius: 0.65rem;
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+input:user-invalid, textarea:user-invalid {
+  border-color: #b33113;
+}
+
+#checked {
+  display: none;
+}
+
+#checked:target {
+  display: block;
+  background: #dff5ed;
+  padding: 1rem;
+  border-radius: 0.6rem;
+}
+
+#checked a {
+  text-decoration: underline;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+}
+
+.footer-row {
+  padding-block: 1.5rem;
+  font-size: 0.94rem;
+  color: var(--body);
+}
+
+footer a {
+  font-weight: 700;
+}
+
+/* Stack the layout on smaller screens. */
+@media (max-width: 60rem) {
+  .container { width: 90%; }
+  .project-grid { gap: 0.85rem; }
+  .project { padding: 1.1rem; }
+  .drawing { width: 5rem; height: 4.3rem; }
+  #contact { gap: 5%; }
+  .actions { column-gap: 1rem; }
+}
+
+@media (max-width: 48rem) {
+  .container { width: min(90%, 34rem); }
+  .header-row {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.75rem;
+    padding-block: 1rem 0.65rem;
+  }
+
+  nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .brand { font-size: 1.3rem; }
+  .brand img { width: 1.8rem; height: auto; }
+  .github { padding: 0.42rem 0.88rem; }
+  #about, .project-grid, #contact { grid-template-columns: 1fr; }
+  #about { gap: 2.25rem; padding-block: 3rem 2.25rem; }
+  h1 { font-size: clamp(2.35rem, 11.8vw, 4rem); }
+  .bio { margin-block: 1.55rem; }
+  .portrait { width: 94%; justify-self: center; }
+  .actions .button { padding: 0.75rem 1rem; }
+  .location { font-size: 0.93rem; }
+  #projects, #contact { padding-block: 2.5rem; }
+  .project-grid { gap: 1.1rem; }
+  .project { padding: 1.5rem; }
+  #contact { gap: 1.5rem; }
+  #contact p { max-width: none; }
+  .plane { display: none; }
+  .footer-row { font-size: 0.85rem; }
+}
+
+@media (max-width: 32rem) {
+  .pair { grid-template-columns: 1fr; }
+}
