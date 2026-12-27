@@ -10,9 +10,9 @@ Open [index.html](index.html) in a browser after downloading the repository. The
 
 ## CSS box model
 
-I inspected the Notice Sync card (`article.project.notice`) in the Elements panel of Eruda DevTools. At the width shown, its content measured about 304.8 × 213.8 pixels. Each side had 25.6 pixels of padding and a 1-pixel border. The card had no margin, so the space between cards came from the grid’s `gap`.
+I inspected the Notice Sync card (`article.project.notice`) in **Microsoft Edge DevTools** under **Elements → Computed**. At this window size, the content measured about **339.46 × 198.14 CSS pixels**. Each side had 24 px of padding, a border of about 0.67 px and zero margin. The grid’s `gap` set the space between cards.
 
-![Eruda DevTools highlights the Notice Sync article and displays its margin, border, padding and content dimensions](box-model.jpg)
+![Microsoft Edge DevTools showing the selected Notice Sync card and its content, padding, border and margin in the Computed tab](box-model.jpg)
 
 ## How the page works
 
@@ -30,4 +30,4 @@ It then applies the CSS, calculates the size and position of each element and pa
 
 ## Credits
 
-The illustrations were generated for this profile. The [DM Sans font licence](assets/OFL.txt) is included with the font files. Eruda was used only to inspect the layout during development.
+The illustrations were generated for this profile. The [DM Sans font licence](assets/OFL.txt) is included with the font files.
